@@ -30,6 +30,7 @@ h1 span{color:var(--o)}
 .small{font-size:13px;color:var(--mut);margin-top:18px}
 a{color:inherit}
 .hidden{display:none}
+.score{font-size:84px;font-weight:900;line-height:1;color:var(--o);-webkit-text-stroke:3px var(--ink);margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -48,6 +49,18 @@ a{color:inherit}
 <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.dutcho.duel&amp;referrer=utm_source%3Dinvite">Google Play</a>
 </div>
 </div>
+<div id="ch" class="hidden">
+<p class="sub" id="chline">Your friend set a score at Darts. Throw the same 9 darts and beat it.</p>
+<div class="score" id="chscore"></div>
+<p class="hint" id="chhint">Same board, same crosshair drift. About 30 seconds.</p>
+<a class="btn open" id="chopen" href="#">Play in Duel</a>
+<a class="btn alt" id="chweb" href="/duel/play/">Play in your browser (no install)</a>
+<div class="row">
+<a class="btn" href="https://apps.apple.com/app/id6810398308?ct=challenge">App Store</a>
+<a class="btn" id="chandroid" href="https://play.google.com/store/apps/details?id=com.dutcho.duel&amp;referrer=utm_source%3Dchallenge">Google Play</a>
+</div>
+<p class="hint">Just installed Duel? Tap the link in WhatsApp again and it opens right in the challenge.</p>
+</div>
 <div id="bad" class="hidden">
 <p class="sub">That invite link doesn't look right. Ask your friend to send it again, or get Duel and play someone anyway.</p>
 <div class="row">
@@ -58,9 +71,12 @@ a{color:inherit}
 <p class="small">Free. No sign-up. <a href="/privacy">Privacy</a> &middot; <a href="/duel/">About Duel</a></p>
 </div>
 <script>
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsZmpwemlicmVjcG1yYmlxYXVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzc4MDcsImV4cCI6MjEwOTgxMzgwN30.ds_nsEBwdVZmnHyMMYnk9SN0P19HVeGkBsutLE8cit4';
 (function(){
 var q=new URLSearchParams(location.search),code=(q.get('code')||'').toUpperCase();
 var valid=/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code);
+// 8-character codes are "beat my score" challenges, not rooms
+if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/.test(code)){showChallenge(code);return;}
 if(!valid){document.getElementById('bad').classList.remove('hidden');return;}
 document.getElementById('ok').classList.remove('hidden');
 var tiles=document.getElementById('tiles');
@@ -72,6 +88,24 @@ document.getElementById('copy').addEventListener('click',function(){
   var done=function(){document.getElementById('copy').textContent='Copied \u2713';};
   try{navigator.clipboard.writeText(code).then(done,done);}catch(e){done();}
 });
+function showChallenge(code){
+  document.querySelector('.eyebrow').textContent='You\u2019ve been challenged';
+  document.querySelector('h1').innerHTML='Beat my score<br>at <span>Darts</span>';
+  document.title='Beat my score at Darts';
+  document.getElementById('ch').classList.remove('hidden');
+  document.getElementById('chopen').href='duel://join/'+code;
+  document.getElementById('chweb').href='/duel/play/?ch='+code;
+  document.getElementById('chandroid').href='https://play.google.com/store/apps/details?id=com.dutcho.duel&referrer='+encodeURIComponent('utm_source=challenge&duelch='+code);
+  // Public read-only lookup: who set it and the score to beat (never ids). The anon key ships in the app too.
+  fetch('https://blfjpzibrecpmrbiqaua.supabase.co/rest/v1/rpc/challenge_get',{method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({p_code:code})})
+    .then(function(r){return r.ok?r.json():null;}).then(function(c){
+      if(!c){return;}
+      var who=(c.creator_name||'Your friend').trim().split(/\s+/)[0];
+      document.getElementById('chline').textContent=c.expired?(who+'\u2019s challenge has expired, but you can still play Duel.'):(who+' scored');
+      document.getElementById('chscore').textContent=c.expired?'':String(c.creator_score);
+      if(!c.expired){document.title=who+' scored '+c.creator_score+' at Darts';}
+    }).catch(function(){});
+}
 })();
 </script>
 </body>
