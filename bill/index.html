@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Split the bill · Dutcho</title>
+<meta name="description" content="Tap what you had and see your share. No app needed.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Split the bill with me">
+<meta property="og:description" content="Tap what you had and see your share. No app needed.">
+<meta property="og:image" content="https://dutcho.app/assets/og-card.png">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Kept in one small file on purpose: it has to open fast on restaurant signal.
+     The secret part of the link is after the #, so it never reaches any server log. -->
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --soft: #ededf0; --line: #e4e4e8; --text: #16161a; --muted: #63636b;
+    --accent: #cf4310; --on-accent: #fff; --on: #16161a; --on-text: #fff; --good: #14804a; --bad: #c22f2f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e10; --card: #1a1a1d; --soft: #27272b; --line: #2e2e33; --text: #f4f4f6; --muted: #a3a3ab;
+      --accent: #f0652f; --on-accent: #16161a; --on: #f4f4f6; --on-text: #16161a; --good: #4cc38a; --bad: #ff7b7b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100dvh;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 16px calc(150px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+  h1 { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.5px; text-wrap: balance; }
+  .sub { color: var(--muted); margin-top: 6px; }
+  .list { list-style: none; padding: 0; margin-top: 20px; background: var(--card); border-radius: 18px; overflow: hidden; }
+  .item { display: flex; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; }
+  .pick {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 13px 0 13px 14px; min-height: 64px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer;
+  }
+  .tick {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); flex: none;
+    display: grid; place-items: center; color: transparent; transition: background .12s, border-color .12s;
+  }
+  .mine .tick { background: var(--on); border-color: var(--on); color: var(--on-text); }
+  .what { flex: 1; min-width: 0; }
+  .name { display: block; font-weight: 500; overflow-wrap: anywhere; }
+  .who { display: block; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  .price { padding: 0 14px 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step { order: 1; flex-basis: 100%; display: flex; align-items: center; gap: 4px; padding: 0 14px 12px 52px; }
+  .step button {
+    width: 52px; height: 44px; border: 0; border-radius: 12px; background: var(--soft); color: var(--text);
+    font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .step b { min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .bar > div { max-width: 448px; margin: 0 auto; }
+  .sum { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .sum span { color: var(--muted); font-size: 14px; }
+  .sum strong { font-size: 26px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+  .btn {
+    display: block; width: 100%; min-height: 52px; padding: 14px 18px; border: 0; border-radius: 16px; text-align: center;
+    background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.quiet { background: var(--soft); color: var(--text); }
+  .btn + .btn, .btn + form, form + .btn { margin-top: 10px; }
+  .link { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; padding: 12px 0; min-height: 44px; cursor: pointer; }
+  label { display: block; font-weight: 500; margin: 24px 0 8px; }
+  input {
+    width: 100%; min-height: 54px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font: inherit; font-size: 17px;
+  }
+  input::placeholder { color: var(--muted); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .list :focus-visible { outline-offset: -3px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 8px 0 18px; }
+  .err { color: var(--bad); font-size: 15px; min-height: 22px; margin: 8px 0; }
+  .big { font-size: 48px; line-height: 1.15; font-weight: 700; letter-spacing: -1.5px; margin: 4px 0 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-top: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .row > div { min-width: 0; overflow-wrap: anywhere; }
+  .row small { display: block; color: var(--muted); font-size: 14px; }
+  .copy { flex: none; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--soft); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .net { position: sticky; top: 0; z-index: 2; margin: -28px -16px 16px; padding: 10px 16px; background: var(--on); color: var(--on-text); font-size: 14px; text-align: center; }
+  .foot { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .foot a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="net" class="net hidden" role="status"></div>
+
+  <section id="loading"><h1>Opening the bill…</h1></section>
+
+  <section id="message" class="hidden">
+    <h1 id="msgTitle"></h1>
+    <p id="msgText" class="sub"></p>
+    <button id="msgRetry" class="btn quiet hidden" style="margin-top:20px">Try again</button>
+  </section>
+
+  <section id="join" class="hidden">
+    <h1 id="joinTitle"></h1>
+    <p class="sub">Tap what you had and see your share. No app needed.</p>
+    <form id="joinForm" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="go">
+      <p id="joinErr" class="err" role="alert"></p>
+      <button class="btn">See the bill</button>
+    </form>
+  </section>
+
+  <section id="bill" class="hidden">
+    <h1>What did you have?</h1>
+    <p id="billSub" class="sub"></p>
+    <ul id="items" class="list"></ul>
+  </section>
+
+  <section id="finish" class="hidden">
+    <h1>Add your number?</h1>
+    <p id="finSub" class="sub"></p>
+    <form id="phoneForm" novalidate>
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+      <p class="hint" id="phoneHint"></p>
+      <p id="phoneErr" class="err" role="alert"></p>
+      <button class="btn">Done</button>
+      <button type="button" id="back" class="btn quiet">Back to the bill</button>
+    </form>
+  </section>
+
+  <section id="waiting" class="hidden">
+    <p class="sub">Your share so far</p>
+    <p class="big" id="waitAmt"></p>
+    <p id="waitText"></p>
+    <button id="change" class="link">Change what I had</button>
+  </section>
+
+  <section id="done" class="hidden">
+    <p class="sub" id="doneLabel"></p>
+    <p class="big" id="doneAmt"></p>
+    <p id="doneNote" class="sub hidden" style="margin:-10px 0 20px">Includes your part of dishes nobody picked.</p>
+    <div id="pay" class="card hidden">
+      <div class="row"><div><small>UPI ID</small><span id="upi"></span></div><button class="copy" data-copy="upi">Copy</button></div>
+      <p class="hint" style="margin:12px 0 0">Paste it in any UPI app, such as GPay or PhonePe.</p>
+    </div>
+    <ul id="had" class="list"></ul>
+    <div class="card">
+      <strong>Split the next one yourself</strong>
+      <p class="hint" style="margin:4px 0 14px">Dutcho reads the bill and keeps track of who owes what. It's free.</p>
+      <a id="get" class="btn quiet" href="https://dutcho.app/">Get Dutcho</a>
+    </div>
+  </section>
+
+  <p class="foot"><a href="https://dutcho.app/">Dutcho</a> · <a href="https://dutcho.app/privacy/">Privacy</a></p>
+</main>
+
+<div id="bar" class="bar hidden"><div>
+  <div class="sum"><span id="barNote"></span><strong id="barAmt" aria-live="polite"></strong></div>
+  <button id="ready" class="btn">That's all I had</button>
+</div></div>
+
+<script>
+(function () {
+  'use strict';
+  // Public by design: this key can only call the handful of functions meant for guests.
+  var API = 'https://hgyuqmqtvxwbueowslvd.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhneXVxbXF0dnh3YnVlb3dzbHZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzAwNzUsImV4cCI6MjA5NjYwNjA3NX0.DU2wd_DdA5rb109Zxxe6jrTuwo7M9JMRlaG72WTqF2M';
+  var POLL = 3000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var code = decodeURIComponent(location.hash.slice(1)).replace(/[^a-z0-9]/gi, '');
+  var store = 'dutcho.bill.' + code;
+  var key = null, bill = null, screen = '', editing = false;
+  var wanted = {};          // dish id -> how many I want, not yet confirmed by the server
+  var sending = false, timer = null, failures = 0;
+
+  try { key = localStorage.getItem(store); } catch (e) {}
+  function remember(k) { key = k; try { k ? localStorage.setItem(store, k) : localStorage.removeItem(store); } catch (e) {} }
+
+  function call(fn, args) {
+    var stop = new AbortController();
+    var t = setTimeout(function () { stop.abort(); }, 12000);
+    return fetch(API + '/rest/v1/rpc/' + fn, {
+      method: 'POST', signal: stop.signal,
+      headers: { 'content-type': 'application/json', apikey: KEY, authorization: 'Bearer ' + KEY },
+      body: JSON.stringify(args)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.ok) return d;
+        var known = /bill_not_found|bill_closed|bill_full|not_joined|name_taken|name_needed|item_gone|bad_phone/.exec(d.message || '');
+        var e = new Error(known ? known[0] : 'server'); e.known = !!known; throw e;
+      });
+    }).finally(function () { clearTimeout(t); });
+  }
+
+  function money(cents) {
+    var v = cents / 100, whole = cents % 100 === 0;
+    try {
+      return new Intl.NumberFormat(bill.currency === 'INR' ? 'en-IN' : undefined, {
+        style: 'currency', currency: bill.currency, currencyDisplay: 'narrowSymbol',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(v);
+    } catch (e) { return bill.currency + ' ' + v.toFixed(whole ? 0 : 2); }
+  }
+
+  var SCREENS = ['loading', 'message', 'join', 'bill', 'finish', 'waiting', 'done'];
+  function show(name) {
+    if (screen !== name) window.scrollTo(0, 0);
+    screen = name;
+    SCREENS.forEach(function (s) { $(s).classList.toggle('hidden', s !== name); });
+    $('bar').classList.toggle('hidden', name !== 'bill');
+  }
+  function message(title, text, retry) {
+    $('msgTitle').textContent = title; $('msgText').textContent = text;
+    $('msgRetry').classList.toggle('hidden', !retry);
+    show('message');
+  }
+  function net(text) { $('net').textContent = text || ''; $('net').classList.toggle('hidden', !text); }
+
+  function me() { return bill.people.find(function (p) { return p.id === bill.you; }); }
+  function mine(i) { return i.id in wanted ? wanted[i.id] : (i.picks[bill.you] || 0); }
+
+  // ---- drawing -------------------------------------------------------------------
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function others(item) {
+    var names = bill.people.filter(function (p) { return p.id !== bill.you && item.picks[p.id]; })
+      .map(function (p) { return p.name + (item.qty > 1 ? ' ×' + item.picks[p.id] : ''); });
+    var label = item.qty > 1 ? item.qty + ' on the bill' : '';
+    return [label, names.join(', ')].filter(Boolean).join(' · ');
+  }
+  function drawItems() {
+    var list = $('items'), focus = document.activeElement && document.activeElement.dataset.k;
+    list.textContent = '';
+    bill.items.forEach(function (item) {
+      var n = mine(item), li = el('li', 'item' + (n ? ' mine' : ''));
+      var b = el('button', 'pick'); b.type = 'button'; b.dataset.k = item.id;
+      b.setAttribute('aria-pressed', n ? 'true' : 'false');
+      var tick = el('span', 'tick', '✓'); tick.setAttribute('aria-hidden', 'true');
+      var what = el('span', 'what');
+      what.appendChild(el('span', 'name', item.name));
+      var who = others(item); if (who) what.appendChild(el('span', 'who', who));
+      b.appendChild(tick); b.appendChild(what);
+      b.onclick = function () { want(item, n ? 0 : 1); };
+      li.appendChild(b);
+      if (n && item.qty > 1) {
+        var step = el('span', 'step');
+        [['−', n - 1, 'One less ' + item.name], null, ['+', n + 1, 'One more ' + item.name]].forEach(function (s) {
+          if (!s) { step.appendChild(el('b', '', n)); return; }
+          var sb = el('button', '', s[0]); sb.type = 'button'; sb.dataset.k = item.id + s[0];
+          sb.setAttribute('aria-label', s[2]); sb.disabled = s[1] > item.qty;
+          sb.onclick = function () { want(item, s[1]); };
+          step.appendChild(sb);
+        });
+        li.appendChild(step);
+      }
+      li.appendChild(el('span', 'price', money(item.price)));
+      list.appendChild(li);
+    });
+    if (focus) { var f = list.querySelector('[data-k="' + focus + '"]'); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  function draw() {
+    if (!bill) return;
+    if (bill.status === 'cancelled') return message('This bill was cancelled', 'Ask ' + bill.host + ' for a new link.');
+    if (bill.status === 'expired') return message('This bill has closed', 'Links work for 24 hours. Ask ' + bill.host + ' for a new one.');
+    if (!bill.you) {
+      if (bill.status === 'done') return message('This bill is finished', bill.host + ' has already split it.');
+      $('joinTitle').textContent = bill.host + ' paid ' + money(bill.total) + ' at ' + bill.title;
+      return show('join');
+    }
+    var my = me();
+    if (bill.status === 'done') {
+      var settled = my.paid || my.amount === 0;
+      $('doneLabel').textContent = my.amount === 0 ? "You don't owe anything" : my.paid ? 'Paid to ' + bill.host : 'You owe ' + bill.host;
+      $('doneAmt').textContent = money(my.amount);
+      $('doneNote').classList.toggle('hidden', !bill.left || !my.amount);
+      $('pay').classList.toggle('hidden', settled || !bill.upi);
+      $('upi').textContent = bill.upi || '';
+      var had = $('had'); had.textContent = '';
+      bill.items.filter(function (i) { return i.picks[bill.you]; }).forEach(function (i) {
+        var li = el('li', 'item'), w = el('span', 'what'); w.style.padding = '13px 0 13px 14px';
+        w.appendChild(el('span', 'name', i.name + (i.qty > 1 ? ' ×' + i.picks[bill.you] : '')));
+        // Two people with a naan each aren't sharing; three people on two naans are.
+        var taken = Object.keys(i.picks).reduce(function (s, k) { return s + i.picks[k]; }, 0);
+        var who = taken > i.qty || i.qty === 1 ? others(Object.assign({}, i, { qty: 1 })) : ''; if (who) w.appendChild(el('span', 'who', 'Shared with ' + who));
+        li.appendChild(w); had.appendChild(li);
+      });
+      had.classList.toggle('hidden', !had.children.length);
+      return show('done');
+    }
+    if (screen === 'finish') return;           // don't pull the form away while they type
+    if (my.ready && !editing) {
+      $('waitAmt').textContent = money(my.amount);
+      $('waitText').textContent = "That's everything. Keep this page: your final amount shows here once " + bill.host + ' finishes the bill.';
+      return show('waiting');
+    }
+    $('billSub').textContent = bill.title + ' · Shared a dish? Everyone who had it taps it.';
+    drawItems();
+    var any = bill.items.some(mine);
+    $('barNote').textContent = Object.keys(wanted).length ? 'Saving…' : bill.total === bill.listed ? 'Your share' : bill.total > bill.listed ? 'With tax and tip' : 'After discount';
+    $('barAmt').textContent = money(my.amount);
+    $('ready').disabled = !any;
+    show('bill');
+  }
+
+  // ---- talking to the server --------------------------------------------------------
+  // Taps show at once and are sent in order. If the signal drops they're kept and retried.
+  function want(item, n) {
+    wanted[item.id] = Math.max(0, Math.min(item.qty, n));
+    draw(); flush();
+  }
+  function flush() {
+    if (sending) return;
+    var id = Object.keys(wanted)[0];
+    if (!id) return;
+    var n = wanted[id];
+    sending = true;
+    call('bill_pick', { p_code: code, p_key: key, p_item: id, p_units: n }).then(function (b) {
+      if (wanted[id] === n) delete wanted[id];
+      bill = b; failures = 0; net('');
+      sending = false; draw(); flush();
+    }, function (e) {
+      sending = false;
+      if (e.message === 'item_gone') { delete wanted[id]; refresh(); return; }
+      if (e.known) { wanted = {}; trouble(e); return; }
+      net("Weak signal. Your taps are safe, we're still trying…");
+      setTimeout(flush, Math.min(8000, 1000 * Math.pow(2, failures++)));
+    });
+  }
+  function trouble(e) {
+    if (e.message === 'not_joined') { remember(null); refresh(); }
+    else if (e.message === 'bill_closed') refresh();
+    else if (e.message === 'bill_not_found') { clearTimeout(timer); bill = null; message("We can't find this bill", 'Check the link, or scan the code again.'); }
+  }
+  function refresh() {
+    clearTimeout(timer);
+    return call('bill_open', { p_code: code, p_key: key }).then(function (b) {
+      if (sending || Object.keys(wanted).length) return;   // my own taps are newer than this
+      if (key && !b.you) remember(null);
+      bill = b; failures = 0; net(''); draw();
+    }, function (e) {
+      if (e.known) return trouble(e);
+      if (!bill) message("Can't reach Dutcho", 'Check your connection and try again.', true);
+      else net('No connection. Trying again…');
+    }).then(function () {
+      var over = bill && (bill.status !== 'open');
+      if (bill && !document.hidden) timer = setTimeout(refresh, over ? 15000 : POLL);
+    });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && code) refresh(); });
+  window.addEventListener('online', function () { flush(); refresh(); });
+  window.addEventListener('hashchange', function () { location.reload(); });
+
+  // ---- buttons -----------------------------------------------------------------------
+  function busy(form, on) { form.querySelectorAll('button').forEach(function (b) { b.disabled = on; }); }
+  var SAY = {
+    name_needed: 'Enter your name.', name_taken: 'Someone here already has that name. Add your last initial.',
+    bill_full: 'This bill is full.', bad_phone: 'Check the number and try again.', server: "That didn't go through. Try again."
+  };
+  $('joinForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var f = this, name = $('name').value.trim();
+    if (!name) { $('joinErr').textContent = SAY.name_needed; $('name').focus(); return; }
+    $('joinErr').textContent = ''; busy(f, true);
+    call('bill_join', { p_code: code, p_name: name }).then(function (b) {
+      remember(b.key); bill = b; draw();
+    }, function (e) {
+      $('joinErr').textContent = SAY[e.message] || SAY.server;
+      if (e.known) trouble(e);
+    }).then(function () { busy(f, false); });
+  };
+  $('ready').onclick = function () {
+    var inr = bill.currency === 'INR';
+    $('finSub').textContent = 'Optional. Only ' + bill.host + ' sees it, to keep track of who owes what.';
+    $('phone').placeholder = inr ? '98765 43210' : '+44 7400 123456';
+    $('phoneHint').textContent = 'If you use Dutcho, the bill shows up in your account.'
+      + (inr ? '' : ' Include the country code.');
+    $('phoneErr').textContent = '';
+    show('finish');
+  };
+  $('back').onclick = function () { screen = ''; draw(); };
+  $('phoneForm').onsubmit = function (ev) {
+    ev.preventDefault();
+    var f = this, phone = $('phone').value.trim();
+    if (phone && bill.currency !== 'INR' && !/^(\+|00)/.test(phone)) { $('phoneErr').textContent = 'Start with your country code, like +44.'; return; }
+    if (Object.keys(wanted).length) { $('phoneErr').textContent = 'Still saving what you had. Try again in a moment.'; return; }
+    $('phoneErr').textContent = ''; busy(f, true);
+    call('bill_ready', { p_code: code, p_key: key, p_ready: true, p_phone: phone || null }).then(function (b) {
+      bill = b; editing = false; screen = ''; draw();
+    }, function (e) {
+      $('phoneErr').textContent = SAY[e.message] || SAY.server;
+      if (e.known && e.message !== 'bad_phone') { screen = ''; trouble(e); }
+    }).then(function () { busy(f, false); });
+  };
+  $('change').onclick = function () { editing = true; draw(); };
+  $('msgRetry').onclick = function () { show('loading'); refresh(); };
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.onclick = function () {
+      var node = $(b.dataset.copy), said = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+      var select = function () { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      if (navigator.clipboard) navigator.clipboard.writeText(node.textContent).then(said, select); else select();
+    };
+  });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) $('get').href = 'https://apps.apple.com/app/id6787498521';
+
+  if (!code) message('Open the link again', 'Scan the code on your friend\'s phone, or use the full link they sent.');
+  else refresh();
+})();
+</script>
+</body>
+</html>
