@@ -37,6 +37,11 @@ jobs:
           # .well-known/apple-app-site-association, CNAME.
           path: .
 
+      # The artifact can take a few seconds to appear in GitHub's listing; deploying
+      # at once fails with 'No artifacts named "github-pages" were found'.
+      - name: Wait for the artifact to be listed
+        run: sleep 30
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
