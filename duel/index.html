@@ -2,65 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Duel — 2 Player Games Offline</title>
-<meta name="description" content="Free two-player games for one phone: Reversi, Ludo, Carrom, Air Hockey, Darts and more. Play a friend or beat the bot on easy, normal or hard. Try it in your browser, no sign-up." />
-<meta property="og:title" content="Duel — 2 Player Games Offline" />
-<meta property="og:description" content="One phone. Two players. Play a friend or beat the bot. Try it free in your browser." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Duel: 2 Player Games on One Phone, Free</title>
+<meta name="description" content="Free two-player games for one phone: Air Hockey, Ludo, Carrom, Darts, Connect 4 and more. Play a friend or beat the bot on easy, normal or hard. Try any game in your browser, no sign-up." />
+<link rel="canonical" href="https://dutcho.app/duel/" />
+<meta property="og:title" content="Two players. One phone. One winner." />
+<meta property="og:description" content="Free two-player games. Tap one and play it right now in your browser." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dutcho.app/duel/" />
-<meta name="theme-color" content="#ff5a1f" />
+<meta property="og:image" content="https://dutcho.app/duel/img/og.jpg" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#5b36e8" />
+<link rel="icon" href="/duel/img/icon.webp" type="image/webp" />
+<link rel="apple-touch-icon" href="/duel/img/icon-180.png" />
+<link rel="preload" href="/duel/fonts/lilita.woff2" as="font" type="font/woff2" crossorigin />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Duel - 2 Player Games Offline","applicationCategory":"GameApplication","operatingSystem":"iOS, Android, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://apps.apple.com/app/id6810398308"}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Duel - 2 Player Games Offline","applicationCategory":"GameApplication","operatingSystem":"iOS, Android, Web","image":"https://dutcho.app/duel/img/icon-180.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://apps.apple.com/app/id6810398308"}
 </script>
+<script>(function(u,c){c.add(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'desk','js')})(navigator.userAgent,document.documentElement.classList)</script>
 <style>
-:root{--o:#ff5a1f;--t:#16b9c9;--ink:#241c2e;--cream:#fff0d9;--mut:#6a5b4e}
-*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-header{text-align:center;padding:56px 0 32px}
-h1{font-size:clamp(40px,9vw,76px);line-height:1;letter-spacing:-2px;font-weight:800}
-h1 span{color:var(--o)}
-.sub{margin-top:16px;font-size:20px;color:var(--mut)}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:700}
-.btn.play{background:var(--o);color:#fff}
-.btn.alt{background:#fff;color:var(--ink);border:3px solid var(--ink)}
-.note{font-size:14px;color:var(--mut);text-align:center}
-.shots{display:flex;gap:14px;overflow-x:auto;padding:28px 0}
-.shots img{height:440px;border-radius:22px;flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 40px}
-.g{background:#fff;border:3px solid var(--t);border-radius:18px;padding:16px;font-weight:700}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 0 50px}
-a{color:inherit}
+@font-face{font-family:Lilita;src:url(/duel/fonts/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Baloo;src:url(/duel/fonts/baloo600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Baloo;src:url(/duel/fonts/baloo800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#1d1430;--purple:#5b36e8;--glow:#7350f5;--red:#ff5630;--cyan:#00b8d4;--sun:#ffd23a;--cream:#ffeccc;--mut:#65586f;--pad:max(20px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:600 18px/1.45 Baloo,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+a{color:inherit}ul{list-style:none}img{display:block}
+section,header,footer{padding-left:var(--pad);padding-right:var(--pad)}
+h1,h2{font-family:Lilita,Baloo,sans-serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,54px);line-height:1.04}
+.pop{color:#fff;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;stroke-linejoin:round;text-transform:uppercase}
+.pop i{font-style:normal;color:var(--sun)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:12px}
+
+/* hero */
+header{position:relative;overflow:hidden;background:var(--purple);color:#fff;border-bottom:5px solid var(--ink)}
+header:before{content:"";position:absolute;width:980px;height:980px;border-radius:50%;background:var(--glow);right:calc(var(--pad) - 300px);top:-40px}
+nav{position:relative;display:flex;align-items:center;gap:10px;padding:16px 0;z-index:2}
+nav img{width:42px;height:42px;border-radius:11px}
+nav b{font:400 26px Lilita,sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:800;padding:8px 4px}
+.hero{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;min-height:min(720px,calc(100vh - 80px))}
+h1{font-size:clamp(52px,7.6vw,96px);line-height:1}
+.sub{font-size:clamp(19px,1.8vw,22px);max-width:27em;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 24px;border:3px solid var(--ink);border-bottom-width:7px;border-radius:18px;background:#fff;color:var(--ink);font:400 20px/1.1 Lilita,sans-serif;text-decoration:none;cursor:pointer;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.y{background:var(--sun)}
+.ios .b-play,.android .b-play{order:2}.ios .b-and,.android .b-ios{display:none}
+.ios .b-ios,.android .b-and{background:var(--sun)}
+.ios .b-play,.android .b-play{background:#fff}
+.desk .hero .btns{max-width:430px}.desk .hero .btn{flex:1 1 auto}.desk .hero .b-play{flex-basis:100%}
+.stage{position:relative;align-self:end;justify-self:center;width:min(330px,78vw);margin-top:10px}
+.phone{position:relative;border:11px solid var(--ink);border-bottom:0;border-radius:46px 46px 0 0;overflow:hidden;background:var(--ink);height:600px}
+.phone video{display:block;width:100%;height:auto;border-radius:35px 35px 0 0}
+.face{position:absolute;width:128px;z-index:2}
+.f1{left:-84px;bottom:44px}
+.f2{right:-84px;top:150px}
+
+/* games */
+.games{padding-top:64px;padding-bottom:72px}
+.lead{font-size:20px;color:var(--mut);margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{display:block;background:var(--c);border:3px solid var(--ink);border-bottom-width:8px;border-radius:22px;padding:7px 7px 8px;text-decoration:none;text-align:center;transition:transform .12s}
+.tile img{width:100%;height:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:14px}
+.tile span{display:flex;align-items:center;justify-content:center;min-height:36px;font:400 17px/1 Lilita,sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;padding-top:5px}
+.tile:hover{transform:translateY(-5px) rotate(-1.2deg)}.tile:active{transform:translateY(3px)}
+.js .grid:not(.all) .more{display:none}
+#all{margin:30px auto 0;display:none}.js #all{display:flex}
+
+/* tap war */
+.war{background:#1d1430;color:#fff;padding-top:68px;padding-bottom:76px}
+.war .lead{color:#cfc4ea}
+.arena{position:relative;display:flex;height:400px;border:5px solid #fff;border-radius:34px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.side{flex:1 1 0;min-width:0;min-height:0;position:relative;border:0;color:#fff;font:400 30px/1 Lilita,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:flex-grow .12s}
+.s1{background:var(--red)}.s2{background:var(--cyan)}
+.side>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;white-space:nowrap}
+.side img{width:132px;height:auto;transition:transform .08s}
+.side.hit img{transform:scale(1.14)}
+.side em{font-style:normal;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.side:focus-visible{outline-offset:-10px}
+#again{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
+#again{width:auto}
+#again[hidden]{display:none}
+.score{font-size:18px;margin-top:16px;color:#cfc4ea;min-height:27px}
+
+/* ways */
+.ways{padding-top:72px;padding-bottom:76px}
+.ways ul{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:36px}
+.ways h3{font:400 28px/1.1 Lilita,sans-serif;margin:16px 0 6px}
+.ways p{color:var(--mut)}
+.art{position:relative;height:170px;border:4px solid var(--ink);border-radius:26px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.art .f{width:104px;height:auto}
+.a1{background:linear-gradient(var(--cyan) 50%,var(--red) 50%);flex-direction:column}.a1 .f{width:74px;margin:5px 0}.a1 .f:first-child{transform:rotate(180deg)}
+.a2{background:var(--purple);gap:76px}.a2 .f{width:96px}
+.a2 svg{position:absolute;width:64px;height:14px}
+.a3{background:#37b24d;gap:10px}
+.lv{font:400 20px/1 Lilita,sans-serif;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;display:grid;gap:13px;margin-left:16px}
+
+/* end */
+.end{position:relative;background:var(--purple);color:#fff;border-top:5px solid var(--ink);padding-top:64px;padding-bottom:64px;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.end h2{font-size:clamp(42px,6.4vw,76px)}
+.end .sub{margin:16px 0 26px}
+.scan{flex:none;text-align:center;font-weight:800;display:none}.desk .scan{display:block}
+.qr{display:block;width:190px;background:#fff;border:4px solid var(--ink);border-radius:22px;margin-bottom:10px}
+footer{background:var(--ink);color:#cfc4ea;font-size:16px;padding-top:26px;padding-bottom:max(30px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px 26px}
+footer a{padding:6px 0}footer span{margin-right:auto;padding:6px 0}
+
+@media(max-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.face{width:104px}.f1{left:-58px}.f2{right:-58px}}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;gap:20px;text-align:center;padding-top:12px;min-height:0}
+header:before{right:calc(50% - 490px);top:200px}
+h1{font-size:min(13.9vw,84px)}
+.sub{margin:14px auto 20px}.btns{flex-direction:column}.btn{width:100%}nav .hide{display:none}
+.phone{height:490px}.f1{left:-40px;bottom:26px}.f2{right:-40px;top:120px}.stage{margin-top:14px}
+.games{padding-top:44px;padding-bottom:52px}.grid{grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:5px 5px 6px;border-radius:18px;border-bottom-width:7px}.tile img{border-radius:11px}.tile span{font-size:14px;min-height:32px;-webkit-text-stroke-width:3.5px}
+.lead{font-size:18px;margin-bottom:20px}
+.war{padding-top:48px;padding-bottom:52px}
+.arena{flex-direction:column-reverse;height:min(560px,72vh);height:min(560px,72svh)}.s2>span{transform:rotate(180deg)}.side img{width:104px}
+.ways{padding-top:48px;padding-bottom:52px}.ways ul{grid-template-columns:1fr;gap:30px;margin-top:24px}
+.end{padding-top:48px;padding-bottom:52px;text-align:center;flex-direction:column}.end>div:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
 <header>
-<h1>BEAT THE BOT.<br><span>IF YOU CAN.</span></h1>
-<p class="sub">Two-player games for one phone. Play a friend, or take on the bot at easy, normal or hard. Free, no wifi, no sign-up.</p>
+<nav>
+<img src="/duel/img/icon.webp" alt="" width="42" height="42" /><b>Duel</b>
+<a href="#games">Games</a>
+</nav>
+<div class="hero">
+<div>
+<h1 class="pop">One phone.<br /><i>One winner.</i></h1>
+<p class="sub">Free two-player games. Challenge the person next to you, or try to beat the bot.</p>
 <div class="btns">
-<a class="btn play" id="play" href="/duel/play/">▶ Play now in your browser</a>
-<a class="btn alt" id="store" href="https://apps.apple.com/app/id6810398308">Get the iPhone app</a>
-<a class="btn alt" id="gplay" href="https://play.google.com/store/apps/details?id=com.dutcho.duel">Get it on Google Play</a>
+<a class="btn y b-play play" href="/duel/play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5z" fill="currentColor"/></svg><span class="plabel">Play in your browser</span></a>
+<a class="btn b-ios store" href="https://apps.apple.com/app/id6810398308">Get it for iPhone</a>
+<a class="btn b-and" href="https://play.google.com/store/apps/details?id=com.dutcho.duel&amp;referrer=utm_source%3Dduelpage">Get it for Android</a>
 </div>
-<p class="note">No Play Store? <a href="https://github.com/dutchoapp/dutchoapp.github.io/releases/download/duel-v1.0.32/duel.apk">Download the Android APK</a> (v1.0.32).</p>
+</div>
+<div class="stage">
+<img class="face f2" src="/duel/img/face_cyan_grin.webp" alt="" style="transform:rotate(168deg)" />
+<div class="phone"><video id="vid" src="/duel/img/duel-play.mp4" poster="/duel/img/duel-play.webp" width="540" height="1170" muted loop playsinline preload="metadata" aria-label="Gameplay from Duel: air hockey, quick draw, sumo, tic-tac-toe, ludo and carrom"></video></div>
+<img class="face f1" src="/duel/img/face_red_effort.webp" alt="" style="transform:rotate(-10deg)" />
+</div>
+</div>
 </header>
-<h2>Pick a game</h2>
-<div class="grid">
-<div class="g">Reversi</div><div class="g">Ludo</div><div class="g">Snakes &amp; Ladders</div><div class="g">Memory Cards</div><div class="g">Carrom</div><div class="g">Darts</div><div class="g">Cup Pong</div><div class="g">Ping Pong</div><div class="g">Sea Battle</div><div class="g">Animal Stack</div><div class="g">Maze Paint</div><div class="g">Sudoku Race</div><div class="g">Quick Draw</div><div class="g">Liquid Sort</div><div class="g">Titanic</div><div class="g">Pen Flick</div><div class="g">Turf Rush</div><div class="g">Penalty Shootout</div><div class="g">Snack Snatch</div><div class="g">Stop the Clock</div><div class="g">Would You Rather</div><div class="g">Mancala</div><div class="g">Mob Clash</div><div class="g">Chain Reaction</div><div class="g">Knife Thrower</div><div class="g">Checkers</div><div class="g">Air Hockey</div><div class="g">Sumo Smash</div><div class="g">Cake Memory</div><div class="g">Tic-Tac-Toe</div><div class="g">Connect 4</div><div class="g">Dots &amp; Boxes</div>
+
+<section class="games" id="games">
+<h2>Tap a game. Play it now.</h2>
+<p class="lead">Opens right here in your browser. Nothing to install, no sign-up.</p>
+<ul class="grid" id="grid">
+<li><a class="tile" style="--c:#35b8f0" href="/duel/play/?g=air" data-g="air"><img src="/duel/img/g/air.webp" alt="" width="180" height="180"><span>Air Hockey</span></a></li>
+<li><a class="tile" style="--c:#ff5da2" href="/duel/play/?g=sumo" data-g="sumo"><img src="/duel/img/g/sumo.webp" alt="" width="180" height="180"><span>Sumo Smash</span></a></li>
+<li><a class="tile" style="--c:#8e6cf0" href="/duel/play/?g=ludo" data-g="ludo"><img src="/duel/img/g/ludo.webp" alt="" width="180" height="180"><span>Ludo</span></a></li>
+<li><a class="tile" style="--c:#d98a3a" href="/duel/play/?g=carrom" data-g="carrom"><img src="/duel/img/g/carrom.webp" alt="" width="180" height="180"><span>Carrom</span></a></li>
+<li><a class="tile" style="--c:#2d3a8c" href="/duel/play/?g=darts" data-g="darts"><img src="/duel/img/g/darts.webp" alt="" width="180" height="180"><span>Darts</span></a></li>
+<li><a class="tile" style="--c:#ff5630" href="/duel/play/?g=ttt" data-g="ttt"><img src="/duel/img/g/ttt.webp" alt="" width="180" height="180"><span>Tic-Tac-Toe</span></a></li>
+<li><a class="tile" style="--c:#ef6a5b" href="/duel/play/?g=cuppong" data-g="cuppong"><img src="/duel/img/g/cuppong.webp" alt="" width="180" height="180" loading=lazy><span>Cup Pong</span></a></li>
+<li><a class="tile" style="--c:#3fbf6a" href="/duel/play/?g=draw" data-g="draw"><img src="/duel/img/g/draw.webp" alt="" width="180" height="180" loading=lazy><span>Quick Draw</span></a></li>
+<li><a class="tile" style="--c:#5b6cf5" href="/duel/play/?g=c4" data-g="c4"><img src="/duel/img/g/c4.webp" alt="" width="180" height="180" loading=lazy><span>Connect 4</span></a></li>
+<li><a class="tile" style="--c:#3fb87a" href="/duel/play/?g=pingpong" data-g="pingpong"><img src="/duel/img/g/pingpong.webp" alt="" width="180" height="180" loading=lazy><span>Ping Pong</span></a></li>
+<li><a class="tile" style="--c:#ff8a3d" href="/duel/play/?g=knife" data-g="knife"><img src="/duel/img/g/knife.webp" alt="" width="180" height="180" loading=lazy><span>Knife Thrower</span></a></li>
+<li><a class="tile" style="--c:#2f9e5a" href="/duel/play/?g=pen" data-g="pen"><img src="/duel/img/g/pen.webp" alt="" width="180" height="180" loading=lazy><span>Penalty Shootout</span></a></li>
+<li><a class="tile" style="--c:#2b8fd6" href="/duel/play/?g=seabattle" data-g="seabattle"><img src="/duel/img/g/seabattle.webp" alt="" width="180" height="180" loading=lazy><span>Sea Battle</span></a></li>
+<li><a class="tile" style="--c:#2f8f5b" href="/duel/play/?g=reversi" data-g="reversi"><img src="/duel/img/g/reversi.webp" alt="" width="180" height="180" loading=lazy><span>Reversi</span></a></li>
+<li><a class="tile" style="--c:#1fa3d8" href="/duel/play/?g=spill" data-g="spill"><img src="/duel/img/g/spill.webp" alt="" width="180" height="180" loading=lazy><span>Don't Spill</span></a></li>
+<li><a class="tile" style="--c:#f2b53a" href="/duel/play/?g=ladders" data-g="ladders"><img src="/duel/img/g/ladders.webp" alt="" width="180" height="180" loading=lazy><span>Snakes &amp; Ladders</span></a></li>
+<li><a class="tile" style="--c:#3d4b7a" href="/duel/play/?g=checkers" data-g="checkers"><img src="/duel/img/g/checkers.webp" alt="" width="180" height="180" loading=lazy><span>Checkers</span></a></li>
+<li><a class="tile" style="--c:#f0a23c" href="/duel/play/?g=snatch" data-g="snatch"><img src="/duel/img/g/snatch.webp" alt="" width="180" height="180" loading=lazy><span>Snack Snatch</span></a></li>
+<li class=more><a class="tile" style="--c:#f0902e" href="/duel/play/?g=slab" data-g="slab"><img src="/duel/img/g/slab.webp" alt="" width="180" height="180" loading=lazy><span>Slab Stack</span></a></li>
+<li class=more><a class="tile" style="--c:#7a4fd6" href="/duel/play/?g=bottles" data-g="bottles"><img src="/duel/img/g/bottles.webp" alt="" width="180" height="180" loading=lazy><span>Bottle Code</span></a></li>
+<li class=more><a class="tile" style="--c:#1f7fc4" href="/duel/play/?g=subduel" data-g="subduel"><img src="/duel/img/g/subduel.webp" alt="" width="180" height="180" loading=lazy><span>Sub Duel</span></a></li>
+<li class=more><a class="tile" style="--c:#ff7fb8" href="/duel/play/?g=memory" data-g="memory"><img src="/duel/img/g/memory.webp" alt="" width="180" height="180" loading=lazy><span>Memory Cards</span></a></li>
+<li class=more><a class="tile" style="--c:#7ac36a" href="/duel/play/?g=stack" data-g="stack"><img src="/duel/img/g/stack.webp" alt="" width="180" height="180" loading=lazy><span>Animal Stack</span></a></li>
+<li class=more><a class="tile" style="--c:#6fb7e8" href="/duel/play/?g=maze" data-g="maze"><img src="/duel/img/g/maze.webp" alt="" width="180" height="180" loading=lazy><span>Maze Paint</span></a></li>
+<li class=more><a class="tile" style="--c:#f5a97a" href="/duel/play/?g=sudoku" data-g="sudoku"><img src="/duel/img/g/sudoku.webp" alt="" width="180" height="180" loading=lazy><span>Sudoku Race</span></a></li>
+<li class=more><a class="tile" style="--c:#8e6cf0" href="/duel/play/?g=sort" data-g="sort"><img src="/duel/img/g/sort.webp" alt="" width="180" height="180" loading=lazy><span>Liquid Sort</span></a></li>
+<li class=more><a class="tile" style="--c:#1d5a9e" href="/duel/play/?g=titanic" data-g="titanic"><img src="/duel/img/g/titanic.webp" alt="" width="180" height="180" loading=lazy><span>Titanic</span></a></li>
+<li class=more><a class="tile" style="--c:#c98a50" href="/duel/play/?g=penflick" data-g="penflick"><img src="/duel/img/g/penflick.webp" alt="" width="180" height="180" loading=lazy><span>Pen Flick</span></a></li>
+<li class=more><a class="tile" style="--c:#5bbf5b" href="/duel/play/?g=turf" data-g="turf"><img src="/duel/img/g/turf.webp" alt="" width="180" height="180" loading=lazy><span>Turf Rush</span></a></li>
+<li class=more><a class="tile" style="--c:#ef6a5b" href="/duel/play/?g=clock" data-g="clock"><img src="/duel/img/g/clock.webp" alt="" width="180" height="180" loading=lazy><span>Stop the Clock</span></a></li>
+<li class=more><a class="tile" style="--c:#7c5cd6" href="/duel/play/?g=wyr" data-g="wyr"><img src="/duel/img/g/wyr.webp" alt="" width="180" height="180" loading=lazy><span>Would You Rather</span></a></li>
+<li class=more><a class="tile" style="--c:#b57a43" href="/duel/play/?g=mancala" data-g="mancala"><img src="/duel/img/g/mancala.webp" alt="" width="180" height="180" loading=lazy><span>Mancala</span></a></li>
+<li class=more><a class="tile" style="--c:#7c5cff" href="/duel/play/?g=mob" data-g="mob"><img src="/duel/img/g/mob.webp" alt="" width="180" height="180" loading=lazy><span>Mob Clash</span></a></li>
+<li class=more><a class="tile" style="--c:#37b24d" href="/duel/play/?g=chain" data-g="chain"><img src="/duel/img/g/chain.webp" alt="" width="180" height="180" loading=lazy><span>Chain Reaction</span></a></li>
+<li class=more><a class="tile" style="--c:#ffb82e" href="/duel/play/?g=cake" data-g="cake"><img src="/duel/img/g/cake.webp" alt="" width="180" height="180" loading=lazy><span>Cake Memory</span></a></li>
+<li class=more><a class="tile" style="--c:#1fbfa5" href="/duel/play/?g=dab" data-g="dab"><img src="/duel/img/g/dab.webp" alt="" width="180" height="180" loading=lazy><span>Dots &amp; Boxes</span></a></li>
+</ul>
+<button class="btn" id="all" type="button">Show all games</button>
+</section>
+
+<section class="war">
+<h2 class="pop">Too slow? <i>You lose.</i></h2>
+<p class="lead" id="rule">Put the phone between you. First to 15 taps wins.</p>
+<div class="arena" id="arena">
+<button class="side s1" type="button" aria-label="Red player, tap"><span><img src="/duel/img/face_red_grin.webp" alt="" width="132" height="132" /><em>TAP!</em></span></button>
+<button class="side s2" type="button" aria-label="Blue player, tap"><span><img src="/duel/img/face_cyan_grin.webp" alt="" width="132" height="132" /><em>TAP!</em></span></button>
+<button class="btn y" id="again" type="button" hidden>Rematch</button>
 </div>
-<footer>© 2026 Dutcho · <a href="/privacy">Privacy</a> · <a href="mailto:support@dutcho.app">support@dutcho.app</a></footer>
+<p class="score" id="score" role="status"></p>
+</section>
+
+<section class="ways">
+<h2>Who are you playing?</h2>
+<ul>
+<li><div class="art a1"><img class="f" src="/duel/img/face_cyan_effort.webp" alt="" loading="lazy" /><img class="f" src="/duel/img/face_red_effort.webp" alt="" loading="lazy" /></div><h3>The person next to you</h3><p>One phone between you, one side each. Works with no wifi, on a plane or in a queue.</p></li>
+<li><div class="art a2"><img class="f" src="/duel/img/face_red_grin.webp" alt="" loading="lazy" /><svg viewBox="0 0 64 14" aria-hidden="true"><path d="M7 7h50" stroke="#ffd23a" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/></svg><img class="f" src="/duel/img/face_cyan_wow.webp" alt="" loading="lazy" /></div><h3>A friend far away</h3><p>Send a room link for games like Ludo, Connect 4 and Darts. They can join from a browser.</p></li>
+<li><div class="art a3"><img class="f" src="/duel/img/face_cyan_effort.webp" alt="" loading="lazy" /><div class="lv"><span>Easy</span><span>Normal</span><span>Hard</span></div></div><h3>The bot</h3><p>Nobody around? Start on easy. Come back when you can beat it on hard.</p></li>
+</ul>
+</section>
+
+<section class="end">
+<div>
+<h2 class="pop">Settle it <i>tonight</i></h2>
+<p class="sub">Free on iPhone and Android.</p>
+<div class="btns">
+<a class="btn y b-ios store" href="https://apps.apple.com/app/id6810398308">Get it for iPhone</a>
+<a class="btn y b-and" href="https://play.google.com/store/apps/details?id=com.dutcho.duel&amp;referrer=utm_source%3Dduelpage">Get it for Android</a>
 </div>
+</div>
+<div class="scan"><svg class="qr" viewBox="-2 -2 33 33" role="img" aria-label="QR code that opens this page on your phone"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM27 28h1v1h-1z" fill="#1d1430"/></svg>Scan with your phone</div>
+</section>
+<footer>
+<span>© 2026 Dutcho</span>
+<a href="https://github.com/dutchoapp/dutchoapp.github.io/releases/download/duel-v1.0.32/duel.apk">Android APK (v1.0.32)</a>
+<a href="/privacy">Privacy</a>
+<a href="mailto:support@dutcho.app">support@dutcho.app</a>
+</footer>
 <script>
-(function(){try{
-var q=new URLSearchParams(location.search),g=q.get('g')||'',src=q.get('s')||'';
-var ok=/^[a-z0-9]{1,20}$/.test(g)?g:'';
-var play=document.getElementById('play'),store=document.getElementById('store');
-if(ok)play.href='/duel/play/?g='+ok;
-store.href='https://apps.apple.com/app/id6810398308?ct='+encodeURIComponent('share-'+(ok||'home')+(src?'-'+src.replace(/[^a-z]/g,''):''));
-}catch(e){}})();
+(function(){
+var $=function(s){return document.querySelectorAll(s)},id=function(s){return document.getElementById(s)};
+// links: ?g=<game> opens that game, ?s=<source> is kept for App Store campaign counts
+try{
+var N={"air":"Air Hockey","sumo":"Sumo Smash","ludo":"Ludo","carrom":"Carrom","darts":"Darts","ttt":"Tic-Tac-Toe","cuppong":"Cup Pong","draw":"Quick Draw","c4":"Connect 4","pingpong":"Ping Pong","knife":"Knife Thrower","pen":"Penalty Shootout","seabattle":"Sea Battle","reversi":"Reversi","spill":"Don't Spill","ladders":"Snakes & Ladders","checkers":"Checkers","snatch":"Snack Snatch","slab":"Slab Stack","bottles":"Bottle Code","subduel":"Sub Duel","memory":"Memory Cards","stack":"Animal Stack","maze":"Maze Paint","sudoku":"Sudoku Race","sort":"Liquid Sort","titanic":"Titanic","penflick":"Pen Flick","turf":"Turf Rush","clock":"Stop the Clock","wyr":"Would You Rather","mancala":"Mancala","mob":"Mob Clash","chain":"Chain Reaction","cake":"Cake Memory","dab":"Dots & Boxes"},q=new URLSearchParams(location.search),g=q.get('g')||'',src=(q.get('s')||'').replace(/[^a-z]/g,'').slice(0,12);
+var ok=Object.prototype.hasOwnProperty.call(N,g)?g:'';
+if(ok){$('.play').forEach(function(a){a.href='/duel/play/?g='+ok});$('.plabel').forEach(function(e){e.textContent='Play '+N[ok]+' now'})}
+$('.store').forEach(function(a){a.href='https://apps.apple.com/app/id6810398308?ct='+encodeURIComponent('share-'+(ok||'home')+(src?'-'+src:''))});
+}catch(e){}
+id('all').onclick=function(){id('grid').classList.add('all');this.remove();var f=$('.more a')[0];if(f)f.focus({preventScroll:true})};
+// video: only while visible, never for reduced motion
+var v=id('vid'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(calm)v.controls=true;else if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.15}).observe(v);else v.play().catch(function(){});
+// tap war
+var A=id('arena'),S=A.querySelectorAll('.side'),GOAL=15,n=[0,0],won=[0,0],over=false,names=['Red','Blue'],col=['red','cyan'],wide=matchMedia('(min-width:761px)');
+function face(i,m){S[i].querySelector('img').src='/duel/img/face_'+col[i]+'_'+m+'.webp'}
+function say(i,t){S[i].querySelector('em').textContent=t}
+function idle(i){return wide.matches&&document.documentElement.classList.contains('desk')?'PRESS '+(i?'L':'A'):'TAP!'}
+function reset(){n=[0,0];over=false;[0,1].forEach(function(i){S[i].style.flexGrow=1;face(i,'grin');say(i,idle(i))});id('again').hidden=true}
+function hit(i){if(over)return;n[i]++;if(n[i]===1)face(i,'effort');say(i,n[i]);
+S[i].classList.add('hit');setTimeout(function(){S[i].classList.remove('hit')},80);
+var d=Math.max(-.62,Math.min(.62,(n[0]-n[1])/GOAL*.9));S[0].style.flexGrow=1+d;S[1].style.flexGrow=1-d;
+if(n[i]>=GOAL){over=true;won[i]++;S[0].style.flexGrow=S[1].style.flexGrow=1;say(i,'WINNER!');say(1-i,'TOO SLOW!');face(i,'grin');face(1-i,'wow');id('score').textContent='Red '+won[0]+' : '+won[1]+' Blue';setTimeout(function(){id('again').hidden=false},700)}}
+S.forEach(function(b,i){b.addEventListener('pointerdown',function(e){e.preventDefault();hit(i)});b.addEventListener('click',function(e){if(e.detail===0)hit(i)});b.addEventListener('contextmenu',function(e){e.preventDefault()})});
+id('again').onclick=reset;
+if(document.documentElement.classList.contains('desk')&&wide.matches)id('rule').textContent='Share the keyboard: Red presses A, Blue presses L. First to 15 wins.';
+addEventListener('keydown',function(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key.toLowerCase(),r=A.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;if(k==='a')hit(0);if(k==='l')hit(1)});
+reset();
+})();
 </script>
 </body>
 </html>
