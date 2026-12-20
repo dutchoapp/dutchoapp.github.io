@@ -96,14 +96,21 @@ function showChallenge(code){
   document.getElementById('chopen').href='duel://join/'+code;
   document.getElementById('chweb').href='/duel/play/?ch='+code;
   document.getElementById('chandroid').href='https://play.google.com/store/apps/details?id=com.dutcho.duel&referrer='+encodeURIComponent('utm_source=challenge&duelch='+code);
-  // Public read-only lookup: who set it and the score to beat (never ids). The anon key ships in the app too.
-  fetch('https://blfjpzibrecpmrbiqaua.supabase.co/rest/v1/rpc/challenge_get',{method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({p_code:code})})
+  // Public read-only lookup: who set it, the game and the score to beat (never ids). The anon key ships in the app too.
+  // challenge_view returns every game (Darts, Stop the Clock, Slab Stack); challenge_get only Darts (for apps up to 1.0.39).
+  var GAMES={darts:['Darts','Same board, same crosshair drift. About 30 seconds.'],
+    clock:['Stop the Clock','Three stops at the same targets. The clock hides after one second.'],
+    slab:['Slab Stack','Stack it higher than your friend. One miss and the tower is done.']};
+  fetch('https://blfjpzibrecpmrbiqaua.supabase.co/rest/v1/rpc/challenge_view',{method:'POST',headers:{'content-type':'application/json',apikey:ANON,authorization:'Bearer '+ANON},body:JSON.stringify({p_code:code})})
     .then(function(r){return r.ok?r.json():null;}).then(function(c){
       if(!c){return;}
+      var g=GAMES[c.game]||GAMES.darts;
+      document.querySelector('h1').innerHTML='Beat my score<br>at <span>'+g[0]+'</span>';
+      document.getElementById('chhint').textContent=g[1];
       var who=(c.creator_name||'Your friend').trim().split(/\s+/)[0];
       document.getElementById('chline').textContent=c.expired?(who+'\u2019s challenge has expired, but you can still play Duel.'):(who+' scored');
       document.getElementById('chscore').textContent=c.expired?'':String(c.creator_score);
-      if(!c.expired){document.title=who+' scored '+c.creator_score+' at Darts';}
+      document.title=c.expired?'Beat my score at '+g[0]:who+' scored '+c.creator_score+' at '+g[0];
     }).catch(function(){});
 }
 })();
