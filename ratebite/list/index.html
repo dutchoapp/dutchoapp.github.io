@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>A RateBite list</title>
+<style>
+  :root { --ground: #fbfcfb; --surface: #f1f5f2; --ink: #17211c; --muted: #5b6b62; --accent: #158043; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #0e1512; --surface: #16201b; --ink: #e8efe9; --muted: #9aa8a0; --accent: #34c777; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ground); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 36rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.15; margin-bottom: 1.5rem; }
+  ol { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  a { color: var(--accent); }
+  li a { display: block; padding: 0.9rem 1rem; background: var(--surface); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+  li a span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+  footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Loading…</h1>
+  <ol id="places"></ol>
+  <footer>Shared from RateBite. Places © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</footer>
+</main>
+<script>
+  // Both values are public: the app ships with them.
+  const API = 'https://ngfwaeolxpvpbndbxgkg.supabase.co/rest/v1/rpc/get_shared_list';
+  const KEY = 'sb_publishable_ltmH20uiDR0-i9GoUmYdEw_MlCVDfrK';
+  const AREAS = { hyderabad: 'Hyderabad', panjim: 'Panjim, Goa' };
+  const title = document.getElementById('title');
+  const id = new URLSearchParams(location.search).get('id') || '';
+
+  async function show() {
+    if (!/^[0-9a-f]{32}$/.test(id)) return (title.textContent = 'This link is not complete.');
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: id }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    const rows = await res.json();
+    if (!rows.length) return (title.textContent = 'This list is no longer available.');
+    title.textContent = rows[0].title;
+    for (const place of rows) {
+      const link = document.createElement('a');
+      link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ', ' + (AREAS[place.area] || ''));
+      link.textContent = place.name;
+      const where = document.createElement('span');
+      where.textContent = AREAS[place.area] || '';
+      link.append(where);
+      const item = document.createElement('li');
+      item.append(link);
+      document.getElementById('places').append(item);
+    }
+  }
+  show().catch(() => { title.textContent = 'The list could not load. Try again in a moment.'; });
+</script>
+</body>
+</html>
