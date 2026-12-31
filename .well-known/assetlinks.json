@@ -1,6 +1,21 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dutcho.app",
+      "sha256_cert_fingerprints": [
+        "46:F2:DC:58:75:10:5C:D3:BC:7F:36:0B:67:04:5F:FA:FF:84:08:23:CD:CE:45:42:43:E2:54:F7:DF:4E:C6:3D",
+        "55:CE:F1:0B:12:52:D6:D7:33:98:98:18:19:52:21:F8:85:56:56:27:4D:62:6A:66:91:4B:9E:B5:74:DD:09:40"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.dutcho.duel",
