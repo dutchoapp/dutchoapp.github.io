@@ -1,0 +1,30 @@
+name: Server uptime
+
+# Checks both addresses the Dutcho app uses. A failed run emails the owner.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Both addresses answer
+        run: |
+          bad=0
+          for url in https://hgyuqmqtvxwbueowslvd.supabase.co https://api.dutcho.app; do
+            ok=0
+            for try in 1 2 3; do
+              # 401 is the healthy answer to a request without a key.
+              code=$(curl -s -m 15 -o /dev/null -w '%{http_code}' "$url/auth/v1/health" || true)
+              echo "$url try $try: $code"
+              if [ "$code" = 401 ] || [ "$code" = 200 ]; then ok=1; break; fi
+              sleep 20
+            done
+            [ $ok = 1 ] || { echo "::error::$url is not answering"; bad=1; }
+          done
+          exit $bad
