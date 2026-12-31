@@ -165,6 +165,7 @@
         </a>
       </div>
       <p class="hint">iPhone &amp; iPad on the App Store · Android on Google Play</p>
+      <p class="weblink" id="iosnote" hidden>Trouble signing in on iPhone? An update is on its way. <a href="https://app.dutcho.app">Use Dutcho in your browser for now →</a></p>
       <p class="weblink" id="apkupdate" hidden><a href="#install" data-install>Updating an app you got from this website? Get the Android file →</a></p>
       <p class="trust">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l9 4v6c0 5.25-3.6 9.74-9 11-5.4-1.26-9-5.75-9-11V5l9-4zm-1.2 14.2l6-6-1.4-1.4-4.6 4.6-2-2L7.4 11.8l3.4 3.4z"/></svg>
@@ -280,6 +281,13 @@
         document.getElementById('getapp').href = 'https://play.google.com/store/apps/details?id=com.dutcho.app&referrer=utm_source%3Dsite';
         // Google Play can't update a copy installed from this site (different signing key).
         document.getElementById('apkupdate').hidden = false;
+      }
+      // Shows until the App Store has 1.0.33 (1.0.32 could not sign in).
+      if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        fetch('https://hgyuqmqtvxwbueowslvd.supabase.co/rest/v1/app_versions?channel=eq.ios&select=latest_version', { headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhneXVxbXF0dnh3YnVlb3dzbHZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzAwNzUsImV4cCI6MjA5NjYwNjA3NX0.DU2wd_DdA5rb109Zxxe6jrTuwo7M9JMRlaG72WTqF2M' } })
+          .then(function (r) { return r.json(); })
+          .then(function (r) { if (Number(r[0].latest_version.split('.')[2]) < 33 && r[0].latest_version.indexOf('1.0.') === 0) document.getElementById('iosnote').hidden = false; })
+          .catch(function () {});
       }
       var modal = document.getElementById('install');
       var lastFocused = null;

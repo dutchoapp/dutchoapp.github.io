@@ -168,6 +168,21 @@
   var APP = android ? 'intent://join/' + code + '#Intent;scheme=dutcho;package=com.dutcho.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end' : 'dutcho://join/' + code;
   var WEB = 'https://app.dutcho.app/join/' + code;
   var gone = 'dutcho.invite.store.' + code, needsApp = false;
+  // True while the App Store still has 1.0.32, which cannot sign in. Clears by
+  // itself once app_versions says 1.0.33 is out there.
+  var iosBroken = false;
+  function olderThan(v, min) {
+    var a = v.split('.').map(Number), b = min.split('.').map(Number);
+    for (var i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) < (b[i] || 0);
+    return false;
+  }
+  function checkIos() {
+    if (!ios) return Promise.resolve();
+    return fetch(SERVERS[0] + '/rest/v1/app_versions?channel=eq.ios&select=latest_version', { headers: { apikey: KEY } })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { iosBroken = olderThan(r[0].latest_version, '1.0.33'); })
+      .catch(function () {});
+  }
 
   function button(label, href, kind, quiet) {
     var a = document.createElement('a');
@@ -188,6 +203,7 @@
       button('App Store', APPLE, 'store', !needsApp); button('Google Play', PLAY, 'store', !needsApp);
       return;
     }
+    if (iosBroken) { $('after').textContent = ''; button(t('web'), WEB, 'web'); return; }
     // Back from the store: joining is now the main thing to do.
     if (been) { button(t('open'), APP, 'app'); button(t('getapp'), android ? PLAY : APPLE, 'store', true); }
     else { button(t('getapp'), android ? PLAY : APPLE, 'store'); button(t('have'), APP, 'app', true); }
@@ -235,7 +251,8 @@
   }
 
   if (!code) { show('bad'); return; }
-  call('invite_preview', { p_code: code }).then(function (p) {
+  Promise.all([call('invite_preview', { p_code: code }), checkIos()]).then(function (r) {
+    var p = r[0];
     $('eyebrow').textContent = t('invited');
     $('title').textContent = p.group;
     $('sub').textContent = [p.host && t('by', { name: p.host }), p.people > 1 && t('people', { n: p.people })].filter(Boolean).join(' · ');
