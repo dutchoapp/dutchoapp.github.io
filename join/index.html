@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're invited · Dutcho</title>
+<meta name="description" content="Split expenses together on Dutcho.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="You're invited to split expenses">
+<meta property="og:description" content="See the group and your share on Dutcho. It's free.">
+<meta property="og:image" content="https://dutcho.app/assets/og-card.png">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- /join/<code> arrives here through 404.html. What it shows comes from
+     invite_preview() and invite_seat() (app repo, 20261231_01_invite_preview.sql). -->
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --soft: #ededf0; --line: #e4e4e8; --text: #16161a; --muted: #63636b;
+    --accent: #cf4310; --on-accent: #fff; --good: #14804a; --bad: #c22f2f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e10; --card: #1a1a1d; --soft: #27272b; --line: #2e2e33; --text: #f4f4f6; --muted: #a3a3ab;
+      --accent: #f0652f; --on-accent: #16161a; --good: #4cc38a; --bad: #ff7b7b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100dvh;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 20px calc(32px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; display: block; margin-bottom: 20px; }
+  .eyebrow { color: var(--muted); font-weight: 500; }
+  h1 { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.8px; margin-top: 4px; text-wrap: balance; overflow-wrap: anywhere; }
+  .sub { color: var(--muted); margin-top: 6px; }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; margin-top: 24px; }
+  .card h2 { font-size: 17px; font-weight: 600; }
+  .names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .names button {
+    min-height: 44px; padding: 10px 16px; border: 0; border-radius: 22px; background: var(--soft); color: var(--text);
+    font: inherit; font-weight: 500; cursor: pointer; max-width: 100%; overflow-wrap: anywhere;
+  }
+  .names .none { background: none; color: var(--muted); padding: 10px 8px; }
+  .big { font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .big.owe { color: var(--bad); } .big.get { color: var(--good); }
+  .big + .big { font-size: 28px; letter-spacing: -.8px; margin-top: 4px; }
+  .link { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; padding: 10px 0 0; min-height: 44px; cursor: pointer; }
+  .acts { margin-top: 24px; }
+  .btn {
+    display: block; width: 100%; min-height: 52px; padding: 14px 18px; border: 0; border-radius: 16px; text-align: center;
+    background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .btn.quiet { background: var(--soft); color: var(--text); }
+  .btn + .btn { margin-top: 10px; }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .foot { margin-top: 36px; color: var(--muted); font-size: 14px; }
+  .foot a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/assets/apple-touch-icon.png" alt="Dutcho" width="44" height="44">
+
+  <section id="loading" role="status"><h1 data-t="opening"></h1></section>
+
+  <section id="invite" class="hidden">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="card hidden" id="who">
+      <h2 data-t="which"></h2>
+      <div class="names" id="names"></div>
+    </div>
+
+    <div class="card hidden" id="share" aria-live="polite">
+      <h2 id="shareLabel"></h2>
+      <div id="amounts"></div>
+      <button class="link" id="notme" data-t="notme"></button>
+    </div>
+
+    <div class="acts" id="acts"></div>
+    <p class="hint" id="after"></p>
+  </section>
+
+  <section id="bad" class="hidden">
+    <h1 data-t="badTitle"></h1>
+    <p class="sub" data-t="badText"></p>
+    <div class="acts"><a class="btn quiet" href="https://dutcho.app/">dutcho.app</a></div>
+  </section>
+
+  <p class="foot"><a href="https://dutcho.app/">Dutcho</a> · <a href="https://dutcho.app/privacy/">Privacy</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var T = {
+    en: { opening: 'Opening your invite…', by: 'Started by {name}', invited: "You're invited to", generic: 'A group on Dutcho', people: '{n} people', which: 'Which one is you?', none: "I'm not here", notme: "That's not me", owe: '{name}, you owe', get: '{name}, you get back', even: "{name}, you don't owe anything", waiting: "{name}, you're in this group", getapp: 'Get Dutcho to join', open: 'Open the group', have: 'Already have Dutcho? Open the group', web: 'Join in your browser', after: "Installed it? Come back here and tap “Open the group”. It's free.", badTitle: "This invite doesn't work", badText: 'Ask your friend to send the link again.' },
+    hi: { opening: 'आपका इनवाइट खुल रहा है…', by: '{name} ने बनाया', invited: 'आपको इनवाइट किया गया है', generic: 'Dutcho पर एक ग्रुप', people: '{n} लोग', which: 'इनमें से आप कौन हैं?', none: 'मैं यहां नहीं हूं', notme: 'यह मैं नहीं हूं', owe: '{name}, आपको देने हैं', get: '{name}, आपको मिलेंगे', even: '{name}, आपका हिसाब बराबर है', waiting: '{name}, आप इस ग्रुप में हैं', getapp: 'जुड़ने के लिए Dutcho पाएं', open: 'ग्रुप खोलें', have: 'Dutcho पहले से है? ग्रुप खोलें', web: 'ब्राउज़र में जुड़ें', after: 'इंस्टॉल हो गया? यहां वापस आकर “ग्रुप खोलें” दबाएं। यह मुफ़्त है।', badTitle: 'यह इनवाइट काम नहीं कर रहा', badText: 'अपने दोस्त से लिंक फिर से भेजने को कहें।' },
+    es: { opening: 'Abriendo tu invitación…', by: 'Creado por {name}', invited: 'Te invitaron a', generic: 'Un grupo en Dutcho', people: '{n} personas', which: '¿Quién eres?', none: 'No estoy aquí', notme: 'No soy yo', owe: '{name}, debes', get: '{name}, te deben', even: '{name}, estás al día', waiting: '{name}, estás en este grupo', getapp: 'Descarga Dutcho para unirte', open: 'Abrir el grupo', have: '¿Ya tienes Dutcho? Abre el grupo', web: 'Unirte desde el navegador', after: '¿Ya la instalaste? Vuelve aquí y toca “Abrir el grupo”. Es gratis.', badTitle: 'Esta invitación no funciona', badText: 'Pídele a tu amigo que te envíe el enlace otra vez.' },
+    pt: { opening: 'Abrindo seu convite…', by: 'Criado por {name}', invited: 'Você foi convidado para', generic: 'Um grupo no Dutcho', people: '{n} pessoas', which: 'Quem é você?', none: 'Não estou aqui', notme: 'Não sou eu', owe: '{name}, você deve', get: '{name}, você recebe', even: '{name}, está tudo acertado', waiting: '{name}, você está neste grupo', getapp: 'Baixe o Dutcho para entrar', open: 'Abrir o grupo', have: 'Já tem o Dutcho? Abra o grupo', web: 'Entrar pelo navegador', after: 'Já instalou? Volte aqui e toque em “Abrir o grupo”. É grátis.', badTitle: 'Este convite não funciona', badText: 'Peça para seu amigo enviar o link de novo.' },
+    fr: { opening: 'Ouverture de votre invitation…', by: 'Créé par {name}', invited: 'Vous êtes invité dans', generic: 'Un groupe sur Dutcho', people: '{n} personnes', which: 'Qui êtes-vous ?', none: 'Je ne suis pas dans la liste', notme: "Ce n'est pas moi", owe: '{name}, vous devez', get: '{name}, on vous doit', even: '{name}, vous êtes à jour', waiting: '{name}, vous êtes dans ce groupe', getapp: 'Télécharger Dutcho pour rejoindre', open: 'Ouvrir le groupe', have: 'Vous avez déjà Dutcho ? Ouvrez le groupe', web: 'Rejoindre depuis le navigateur', after: "Installée ? Revenez ici et touchez « Ouvrir le groupe ». C'est gratuit.", badTitle: 'Cette invitation ne fonctionne pas', badText: 'Demandez à votre ami de renvoyer le lien.' },
+    de: { opening: 'Einladung wird geöffnet…', by: 'Erstellt von {name}', invited: 'Du bist eingeladen zu', generic: 'Eine Gruppe auf Dutcho', people: '{n} Personen', which: 'Wer bist du?', none: 'Ich bin nicht dabei', notme: 'Das bin ich nicht', owe: '{name}, du schuldest', get: '{name}, du bekommst', even: '{name}, bei dir ist alles beglichen', waiting: '{name}, du bist in dieser Gruppe', getapp: 'Dutcho laden und beitreten', open: 'Gruppe öffnen', have: 'Hast du Dutcho schon? Gruppe öffnen', web: 'Im Browser beitreten', after: 'Installiert? Komm hierher zurück und tippe auf „Gruppe öffnen“. Kostenlos.', badTitle: 'Diese Einladung funktioniert nicht', badText: 'Bitte deinen Freund, den Link noch einmal zu schicken.' },
+    id: { opening: 'Membuka undanganmu…', by: 'Dibuat oleh {name}', invited: 'Kamu diundang ke', generic: 'Grup di Dutcho', people: '{n} orang', which: 'Kamu yang mana?', none: 'Aku tidak ada di sini', notme: 'Itu bukan aku', owe: '{name}, kamu berutang', get: '{name}, kamu akan menerima', even: '{name}, kamu sudah lunas', waiting: '{name}, kamu ada di grup ini', getapp: 'Pasang Dutcho untuk gabung', open: 'Buka grup', have: 'Sudah punya Dutcho? Buka grup', web: 'Gabung lewat browser', after: 'Sudah dipasang? Kembali ke sini dan ketuk “Buka grup”. Gratis.', badTitle: 'Undangan ini tidak berfungsi', badText: 'Minta temanmu mengirim tautannya lagi.' }
+  };
+  var lang = (navigator.languages || [navigator.language || 'en']).map(function (l) { return l.slice(0, 2).toLowerCase(); }).find(function (l) { return T[l]; }) || 'en';
+  document.documentElement.lang = lang;
+  function t(k, v) { return T[lang][k].replace(/\{(\w+)\}/g, function (_, n) { return v[n]; }); }
+  document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t(n.dataset.t); });
+
+  // Public by design: this key can only call the handful of functions meant for guests.
+  // The second address is for networks that block the first.
+  var SERVERS = ['https://hgyuqmqtvxwbueowslvd.supabase.co', 'https://api.dutcho.app'];
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhneXVxbXF0dnh3YnVlb3dzbHZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzAwNzUsImV4cCI6MjA5NjYwNjA3NX0.DU2wd_DdA5rb109Zxxe6jrTuwo7M9JMRlaG72WTqF2M';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var code = (new URLSearchParams(location.search).get('code') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  // Put the real link back, so copying, sharing or reopening this page works.
+  if (code) try { history.replaceState(null, '', '/join/' + code); } catch (e) {}
+
+  function post(server, fn, args) {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 8000);
+    return fetch(server + '/rest/v1/rpc/' + fn, {
+      method: 'POST', signal: stop.signal, keepalive: fn === 'invite_track',
+      headers: { 'content-type': 'application/json', apikey: KEY, authorization: 'Bearer ' + KEY },
+      body: JSON.stringify(args)
+    }).finally(function () { clearTimeout(timer); });
+  }
+  function call(fn, args) {
+    return post(SERVERS[0], fn, args).catch(function () { SERVERS.reverse(); return post(SERVERS[0], fn, args); })
+      .then(function (r) {
+        return r.text().then(function (b) {
+          var d = null; try { d = JSON.parse(b); } catch (e) {}
+          if (r.ok) return d;
+          throw new Error((d && d.message) || 'server');
+        });
+      });
+  }
+  // One count per kind per visit. Nothing about the person is sent.
+  function track(kind) {
+    var k = 'dutcho.invite.' + code + '.' + kind;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+    call('invite_track', { p_code: code, p_kind: kind }).catch(function () {});
+  }
+
+  function money(v, cur) {
+    var whole = Math.abs(v % 1) < 0.005;
+    try {
+      return new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : undefined, Object.assign({ style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' },
+        whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {})).format(v);
+    } catch (e) { return cur + ' ' + v.toFixed(whole ? 0 : 2); }
+  }
+
+  // ---- the buttons: the right store, the app, or the browser --------------------------
+  var ua = navigator.userAgent;
+  var android = /android/i.test(ua);
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.dutcho.app&referrer=' + encodeURIComponent('utm_source=invite');
+  var APPLE = 'https://apps.apple.com/app/id6787498521';
+  var APP = android ? 'intent://join/' + code + '#Intent;scheme=dutcho;package=com.dutcho.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end' : 'dutcho://join/' + code;
+  var WEB = 'https://app.dutcho.app/join/' + code;
+  var gone = 'dutcho.invite.store.' + code, needsApp = false;
+
+  function button(label, href, kind, quiet) {
+    var a = document.createElement('a');
+    a.className = 'btn' + (quiet ? ' quiet' : ''); a.href = href; a.textContent = label;
+    a.onclick = function () {
+      track(kind);
+      if (kind === 'store') { try { localStorage.setItem(gone, '1'); } catch (e) {} setTimeout(buttons, 1500); }
+    };
+    $('acts').appendChild(a);
+  }
+  function buttons() {
+    $('acts').textContent = '';
+    var phone = android || ios, been = false;
+    try { been = !!localStorage.getItem(gone); } catch (e) {}
+    $('after').textContent = phone ? t('after') : '';
+    if (!phone) {
+      if (!needsApp) button(t('web'), WEB, 'web');
+      button('App Store', APPLE, 'store', !needsApp); button('Google Play', PLAY, 'store', !needsApp);
+      return;
+    }
+    // Back from the store: joining is now the main thing to do.
+    if (been) { button(t('open'), APP, 'app'); button(t('getapp'), android ? PLAY : APPLE, 'store', true); }
+    else { button(t('getapp'), android ? PLAY : APPLE, 'store'); button(t('have'), APP, 'app', true); }
+    if (!needsApp) button(t('web'), WEB, 'web', true);
+  }
+
+  // ---- the page -----------------------------------------------------------------------
+  function show(id) { ['loading', 'invite', 'bad'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); }
+  function pickName(waiting) {
+    // Offer the browser only once we know who they are: some people's expenses
+    // can only follow them through the app, and joining twice would split them up.
+    needsApp = waiting.length > 0; buttons();
+    $('share').classList.add('hidden');
+    $('who').classList.toggle('hidden', !waiting.length);
+    var box = $('names'); box.textContent = '';
+    waiting.concat([null]).forEach(function (w) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = w ? w.name : t('none');
+      if (!w) b.className = 'none';
+      b.onclick = function () {
+        if (!w) { needsApp = false; buttons(); $('who').classList.add('hidden'); return; }
+        box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+        track('seat');
+        call('invite_seat', { p_code: code, p_seat: w.id }).then(function (s) { seat(s, waiting); },
+          function () { seat({ name: w.name, balances: null }, waiting); });
+      };
+      box.appendChild(b);
+    });
+  }
+  function seat(s, waiting) {
+    var name = s.name.split(' ')[0], b = s.balances, box = $('amounts');
+    box.textContent = '';
+    var signs = (b || []).map(function (x) { return x.net < 0 ? 'owe' : 'get'; });
+    $('shareLabel').textContent = !b ? t('waiting', { name: name }) : !b.length ? t('even', { name: name }) : t(signs[0], { name: name });
+    (b || []).forEach(function (x, i) {
+      var p = document.createElement('p'); p.className = 'big ' + signs[i];
+      // With several currencies the label covers the first; the rest carry their own sign.
+      p.textContent = (i && signs[i] !== signs[0] ? (signs[i] === 'owe' ? '−' : '+') : '') + money(Math.abs(x.net), x.currency);
+      box.appendChild(p);
+    });
+    needsApp = !!s.needs_app;
+    $('who').classList.add('hidden'); $('share').classList.remove('hidden');
+    $('notme').onclick = function () { pickName(waiting); };
+    buttons();
+  }
+
+  if (!code) { show('bad'); return; }
+  call('invite_preview', { p_code: code }).then(function (p) {
+    $('eyebrow').textContent = t('invited');
+    $('title').textContent = p.group;
+    $('sub').textContent = [p.host && t('by', { name: p.host }), p.people > 1 && t('people', { n: p.people })].filter(Boolean).join(' · ');
+    document.title = p.group + ' · Dutcho';
+    pickName(p.waiting || []);
+    show('invite'); track('open');
+  }, function (e) {
+    if (/invite_not_found/.test(e.message)) { show('bad'); return; }
+    // No connection to the server: they can still get the app and join.
+    $('eyebrow').textContent = t('invited'); $('title').textContent = t('generic');
+    pickName([]); show('invite');
+  });
+})();
+</script>
+</body>
+</html>
